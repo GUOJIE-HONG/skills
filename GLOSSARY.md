@@ -107,3 +107,25 @@ _Avoid_: fix report, 修改報告, 報告 (alone)
 **Suspected risk**:
 A risk of a change that reasoning about the code suggests but that cannot be pinned to a code location, kept in the Change report and marked 待確認.
 _Avoid_: Evidence gap, Unverified point, assumption
+
+### Bad customer testing
+
+**Bad customer**:
+A user who acts only within the permissions the system grants, but in ways the spec did not plan for: impatient, indecisive, contradictory, or doing several things at once.
+_Avoid_: attacker, hacker, malicious user, 駭客
+
+**One-way issue**:
+A state a user reaches through actions their permissions allow, which the user cannot undo and the system offers no way to fix, so only someone changing the data directly can repair it.
+_Avoid_: irreversible bug, data corruption, 資料卡死
+
+**Spec mismatch**:
+System behaviour that differs from what the spec says, without leaving the user in a One-way issue.
+_Avoid_: bug (alone), 規格落差
+
+**Breakage**:
+A failure the user hits that goes away when they reload or redo the action, leaving nothing they cannot fix themselves.
+_Avoid_: crash (alone), glitch, 壞掉 (alone)
+
+**Finding**:
+One problem a bad customer run reports, classed as a One-way issue, a Spec mismatch or a Breakage, and marked 未實測 when it was reasoned out but not reproduced.
+_Avoid_: issue (alone), bug report, 問題 (alone)
