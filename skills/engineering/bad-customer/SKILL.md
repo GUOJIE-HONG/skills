@@ -41,7 +41,7 @@ Done when every flow in scope has been tried with every behaviour that applies t
 
 Run each move for real: Claude through Claude in Chrome, Codex through computer use, and `curl` from the shell for changes with no screen, such as an API or a scheduled job. For concurrency, use several tabs or parallel `curl`, up to a few dozen requests. Heavier load needs a load-testing tool: use one the project already has, otherwise ask the user before installing one. A move you cannot run, for lack of a tool or an environment, stays in the report marked 未實測 with the reason.
 
-Run against the URL the user gives, otherwise start the project locally. Production is the system this skill protects, never a place to test: when a URL could be production (not localhost, and nothing like staging, dev or test in it), stop and ask the user before touching it.
+Run against the URL the user gives, otherwise start the project locally. Production is the system this skill protects, never a place to test, and neither a URL's spelling nor localhost shows which data an environment uses: a local server can point at a production database. Before the first move that changes data, show the user the URL and the data behind it, such as the database host and third-party accounts in its configuration, and wait for them to confirm it is not production. A prompt that already says the environment is not production is that confirmation.
 
 Sign in with the accounts the prompt gives, otherwise sign up through the system, otherwise ask the user.
 
