@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bad Customer"
+  short_description: "Play a bad customer against a change to find one-way issues before release"
+  default_prompt: "Use $bad-customer to test the current branch's changes as a bad customer."
+policy:
+  allow_implicit_invocation: false
