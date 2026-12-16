@@ -1,10 +1,9 @@
 # Behavior-preserving path
 
-The tests are the proof that behavior did not move, so they are green before the first edit and green after the last.
+Compare the same observable behavior before and after the refactor, within the verification scope in [the main workflow](../SKILL.md).
 
-1. **Baseline.** Run the tests that cover the scope on the untouched code. All green is the baseline. A test already red is reported to the user and left out of this refactor.
-2. **Close the gaps.** For each coverage gap in the plan, add characterization tests that pin the current behavior, quirks included, and pass on the untouched code.
-3. **Refactor** step by step along the plan, rerunning the baseline tests after each step. Their assertions stay as they are; a test changes only when it reached into internals the refactor moved, and it still asserts the same behavior afterwards.
-4. **Close** with the full test suite plus typecheck or build.
+1. **Baseline.** Inspect existing coverage. Where the plan identifies a gap, add a focused unit test that captures today's behavior, quirks included. Run only authorized cases before changing production code. Report pre-existing failures separately.
+2. **Refactor** in small steps. Preserve valid assertions. If a test depends on an internal detail that moved, keep its observable expectation intact.
+3. **Compare.** Run the same authorized cases on the final code and compare results. Stop at green. Where no comparable cases could run, review the diff against the plan and report the behavior as unverified.
 
 **Review focus**: behavior drift, such as changed error handling, ordering, defaults, empty or null handling, and side effects.
