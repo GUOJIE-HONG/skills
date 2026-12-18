@@ -1,0 +1,6 @@
+interface:
+  display_name: "To Business Tickets"
+  short_description: "Group related business rules into ordered tickets"
+  default_prompt: "Use $to-business-tickets to propose a small set of ordered tickets for this spec and confirm the breakdown with me."
+policy:
+  allow_implicit_invocation: false

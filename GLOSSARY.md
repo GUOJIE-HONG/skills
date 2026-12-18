@@ -20,6 +20,12 @@ _Avoid_: Open question, assumption, 待確認, 待查證
 The one person a run of Ask Jev names to settle the Open questions Jev cannot, the PM unless the run names someone else.
 _Avoid_: owner, PM (as a general term), approver
 
+### Spec implementation
+
+**Ticket**:
+One business capability in a spec, including the rules, exceptions and permissions that determine when it succeeds or fails. A ticket can have several acceptance criteria.
+_Avoid_: Task, Product Backlog item
+
 ### Scrum kickoff
 
 **Product Backlog item**:

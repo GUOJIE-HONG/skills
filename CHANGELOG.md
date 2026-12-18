@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0
+
+- New skill `to-business-tickets` groups related business rules into a short, ordered list of tickets. It keeps rules that share code together and proposes a split when a subflow can be accepted independently and needs substantially different context. You confirm the order, acceptance criteria and test boundaries before it writes local Markdown files or publishes issues to your configured tracker.
+- New skill `implement-spec-sequentially` assigns one ticket at a time to a fresh subagent on a shared integration branch. Each worker runs only the unit tests added or changed for its ticket and commits at Green. After the last ticket, the agent reviews the combined changes once, fixes confirmed defects and runs one batch of integration tests for the affected interactions. Retries cover only failures and cases affected by the fix. The skill leaves the branch local and summarizes the results in chat. Both new skills run only when you invoke them.
+- `GLOSSARY.md` defines a Ticket as one business capability that can have several acceptance criteria.
+
 ## 1.10.1
 
 - `implement-small-change` and `refactor` now run only the individual unit tests added or changed for the task by default. If the runner cannot isolate those cases, the agent tells you what remains unverified. Broader checks and a separate code review run only when you request them.
